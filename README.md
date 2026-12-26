@@ -89,4 +89,6 @@ Open `http://localhost:5173` in your browser. To build for production:
 ```bash
 npm run build
 ```
+<img width="1600" height="821" alt="image" src="https://github.com/user-attachments/assets/e8a99854-de95-4a00-8b96-b8570c1adf85" />
+<img width="1600" height="863" alt="image" src="https://github.com/user-attachments/assets/01702dd3-181d-405d-b114-b1d985229000" />
 
