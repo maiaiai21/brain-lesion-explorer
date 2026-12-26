@@ -1,6 +1,12 @@
 # Brain Lesion & Stroke Explorer
 
-An interactive web application that compares a **Dense MLP** and a **Leaky Integrate-and-Fire (LIF) Spiking Neural Network (SNN)** trained on `14×14` MNIST digit classification under real-time, **non-destructive lesion & stroke perturbations**.
+An interactive web application that compares a Dense Multilayer Perceptron (MLP) and a Leaky Integrate-and-Fire (LIF) Spiking Neural Network (SNN) trained on 14×14 Modified National Institute of Standards and Technology (MNIST) digit classification under real-time, non-destructive lesion & stroke perturbations.
+
+The name borrows a classic neuroscience method, studying a brain by observing how function changes when specific tissue is damaged and turns it into an interactive artificial intelligence (AI) fault-tolerance lab:
+
+- **Brain:** Represents the neural networks under test, especially the Leaky Integrate-and-Fire (LIF) Spiking Neural Network (SNN), which mimics how biological neurons charge up, leak voltage, and emit binary spikes over time.
+- **Lesion / Stroke:** Refers to simulated focal damage (silencing individual neurons or cutting connections) or broader tissue loss (wiping out a percentage of hidden neurons), implemented via temporary masks rather than permanent weight edits or retraining.
+- **Explorer:** Highlights the live visual dashboard, allowing users to induce damage, inspect spike timing and layer activations, and compare how gracefully both architectures degrade.
 
 ## What It Does
 
