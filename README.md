@@ -20,6 +20,23 @@ Both networks share the exact same topology (`196 → 32 (h1) → 16 (h2) → 10
 - **Live Accuracy Decay Curve:** Sweeps stroke severity from `0%` to `50%` across a 200-sample MNIST test subset and plots MLP vs. SNN accuracy with a marker at the active stroke percentage.
 - **Custom DrawPad & Sample Strip:** Test on 14×14 MNIST thumbnails or draw your own digit.
 
+## Results & Verification
+
+- Trained a `196 → 32 → 16 → 10` dense MLP and a leaky integrate-and-fire SNN on `14×14` MNIST for 15 epochs, reaching **95.73%** and **95.85%** test accuracy.
+- Verified with two `pytest` tests covering baseline subset accuracy (`>= 85%`), non-mutating weights under `h1` ablation and edge severing, prediction recovery on reset, and HTTP 200 response shapes for `/api/samples`, `/api/simulate`, and `/api/sweep`.
+
+- Observed accuracy decay results from running /api/sweep on the 200-sample test_subset.pt(noise_std = 0.0, seed = 42):
+
+    | Global Stroke % | Dense MLP Accuracy | LIF SNN Accuracy |
+    | :---: | :---: | :---: |
+    | 0% | 96.0% | 95.5% |
+    | 10% | 73.5% | 93.0% |
+    | 20% | 66.0% | 62.5% |
+    | 30% | 63.5% | 48.5% |
+    | 40% | 31.5% | 35.0% |
+    | 50% | 19.5% | 18.5% |
+- At mild stroke (10%), the LIF SNN retains 93.0% accuracy vs. 73.5% for the Dense MLP under the exact same lesion mask, before both degrade toward ~18–20% at 50% neuron loss.
+
 ## Repository Structure
 
 ```text
